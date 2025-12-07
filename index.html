@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste of Ghar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- THEME: SKY BLUE & WHITE --- */
+        :root {
+            --primary: #039BE5;       /* Sky Blue */
+            --primary-dark: #0277BD;  /* Deep Blue */
+            --bg-body: #FAFDFF;       
+            --text-main: #263238;
+            --text-light: #78909C;
+            --success: #4CAF50;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0; padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Container */
+        #app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo-container {
+            width: 45px; height: 45px;
+            margin-right: 12px;
+            cursor: pointer;
+            position: relative;
+        }
+        .logo-img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            background: #eee;
+        }
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* Navigation */
+        .back-btn {
+            background: none; border: none;
+            font-size: 1.4rem; color: var(--text-main);
+            margin-right: 10px; cursor: pointer;
+            display: none;
+        }
+
+        /* Page Layout */
+        .page {
+            display: none;
+            padding: 20px;
+            flex: 1;
+            animation: fadeIn 0.4s ease;
+        }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Forms */
+        h1, h2, h3 { margin-top: 0; color: var(--text-main); }
+        p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 15px; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; color: var(--text-main); }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #E1F5FE;
+            background: #FAFAFA;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background: #fff;
+            outline: none;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -6px rgba(3, 155, 229, 0.4);
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .btn:active { transform: scale(0.98); }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        .btn-sm { width: auto; padding: 6px 14px; font-size: 0.85rem; box-shadow: none; margin: 0; }
+        .btn-add { background: var(--success); color: white; border: none; border-radius: 8px; cursor: pointer; }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #F1F3F4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        /* Success Animation */
+        .success-circle {
+            width: 80px; height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            color: white; font-size: 40px;
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop { from {transform: scale(0);} to {transform: scale(1);} }
+
+        /* Cart & Menu */
+        .cart-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f5f5f5; }
+        .qty-control { display: flex; align-items: center; gap: 10px; background: #f0f0f0; padding: 4px 8px; border-radius: 8px; }
+        .qty-btn { border: none; background: none; font-weight: bold; cursor: pointer; color: var(--text-main); }
+        
+        /* Banner */
+        .hero {
+            background: linear-gradient(135deg, #E1F5FE, #FFFFFF);
+            padding: 25px;
+            text-align: center;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid #B3E5FC;
+        }
+
+        /* Receipt Style */
+        .receipt-row {
+            display: flex; justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .receipt-label { color: var(--text-light); }
+        .receipt-value { font-weight: 600; color: var(--text-main); text-align: right; max-width: 60%;}
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <header>
+        <button class="back-btn" id="backBtn" onclick="goBack()">&#8592;</button>
+        <div class="logo-container" onclick="document.getElementById('logoUploader').click()" title="Tap to set Logo">
+            <img src="logo.jpeg" id="appLogo" class="logo-img" onerror="this.src='logo.jpg'; this.onerror=null;">
+        </div>
+        <div class="header-title">Taste of Ghar</div>
+        <input type="file" id="logoUploader" accept="image/*" style="display:none" onchange="loadLogo(this)">
+    </header>
+
+    <div id="page-home" class="page active">
+        <div class="hero">
+            <h1 style="color:var(--primary-dark); font-size:1.8rem; margin-bottom:5px;">Welcome Home</h1>
+            <p style="margin-bottom:0;">Authentic regional food by local Ammas.</p>
+        </div>
+        
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="uName" placeholder="e.g. Abhiram Ganne">
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="uPhone" placeholder="e.g. 9848101122">
+        </div>
+        
+        <h3 style="margin-top:25px; margin-bottom:15px; font-size:1.1rem; color:var(--primary-dark);">Delivery Address</h3>
+        
+        <div style="display:flex; gap:10px;">
+            <div class="form-group" style="flex:1;">
+                <label>Flat / Door No</label>
+                <input type="text" id="uDoor" placeholder="#102">
+            </div>
+            <div class="form-group" style="flex:2;">
+                <label>Area / Sector</label>
+                <select id="uLoc">
+                    <option value="" disabled selected>Select Area</option>
+                    <option value="Noida">Noida</option>
+                    <option value="Greater Noida">Greater Noida</option>
+                    <option value="Gurugram">Gurugram</option>
+                    <option value="Dwarka">Dwarka</option>
+                    <option value="Old Delhi">Old Delhi</option>
+                    <option value="Ghaziabad">Ghaziabad</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Apartment / Street / Landmark</label>
+            <input type="text" id="uStreet" placeholder="e.g. Sunshine Apartments, Main Road">
+        </div>
+
+        <button class="btn" onclick="nextPage('page-preference')">Start Ordering</button>
+    </div>
+
+    <div id="page-preference" class="page">
+        <h3>What are you craving?</h3>
+        <div class="form-group">
+            <label>Select Regional Cuisine</label>
+            <select id="cuisineSelect">
+                <option value="North Indian">North Indian</option>
+                <option value="South Indian">South Indian</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Maharashtrian">Maharashtrian</option>
+                <option value="Gujarati">Gujarati</option>
+            </select>
+        </div>
+        <div class="hero" style="background: #FFF8E1; border: 1px solid #FFE0B2;">
+            <span style="font-size: 2.5rem;">🥘</span>
+            <p style="margin-top:5px; color:#F57C00; font-weight:600;">Hot Tiffins Available!</p>
+        </div>
+        <button class="btn" onclick="findAmmas()">Find Ammas Nearby</button>
+    </div>
+
+    <div id="page-listing" class="page">
+        <h3>Ammas near <span id="dispLoc" style="color:var(--primary);"></span></h3>
+        <div id="ammaList"></div>
+
+        <div id="menuView" style="display:none; position: fixed; bottom:0; left:0; right:0; background:white; padding:20px; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); border-radius: 20px 20px 0 0; z-index: 200; max-width: 480px; margin: 0 auto; height: 70vh;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom: 1px solid #eee; padding-bottom:10px;">
+                <h3 id="menuTitle" style="margin:0; font-size:1.1rem; color:var(--primary-dark);">Menu</h3>
+                <button onclick="closeMenu()" style="background:none; border:none; font-size:1.5rem;">&times;</button>
+            </div>
+            <div id="menuItems" style="height: calc(100% - 100px); overflow-y: auto;"></div>
+            <button class="btn" id="cartBtn" style="position: absolute; bottom: 20px; width: calc(100% - 40px);" onclick="nextPage('page-checkout')">View Cart (0)</button>
+        </div>
+        <div id="overlay" style="display:none; position:fixed; top:0; bottom:0; left:0; right:0; background:rgba(0,0,0,0.4); z-index:150;" onclick="closeMenu()"></div>
+    </div>
+
+    <div id="page-checkout" class="page">
+        <h3>Order Summary</h3>
+        <div id="cartList" class="card"></div>
+        
+        <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem; margin-bottom:20px; padding:0 5px;">
+            <span>Total Amount</span>
+            <span>₹<span id="grandTotal">0</span></span>
+        </div>
+
+        <div class="card" style="background:#E8F5E9; border-color:#C8E6C9;">
+            <p style="margin:0; font-weight:600; color:#2E7D32;">Delivery To</p>
+            <p style="margin:5px 0 0;" id="summaryDetails"></p>
+            <p style="margin:5px 0 0; font-size:0.85rem; color:#555;">Payment: Cash on Delivery</p>
+        </div>
+
+        <button class="btn" onclick="placeOrder()">Confirm & Place Order</button>
+    </div>
+
+    <div id="page-success" class="page" style="text-align: center; padding-top: 30px;">
+        <div class="success-circle">✓</div>
+        <h2 style="color:var(--success); margin-bottom: 5px;">Order Placed!</h2>
+        <p>Thank you for ordering from Taste of Ghar.</p>
+        
+        <div class="card" style="text-align:left; margin-top:20px; border: 1px dashed #ccc; background:#FAFAFA;">
+            <h3 style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px;">Order Receipt</h3>
+            
+            <div class="receipt-row">
+                <span class="receipt-label">Order ID</span>
+                <span class="receipt-value" id="rcptId">#TG-00000</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Customer</span>
+                <span class="receipt-value" id="rcptName">Name</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Address</span>
+                <span class="receipt-value" id="rcptAddr">Address</span>
+            </div>
+            <div class="receipt-row" style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
+                <span class="receipt-label">Total Amount</span>
+                <span class="receipt-value" style="color:var(--primary); font-size: 1.1rem;">₹<span id="rcptTotal">0</span></span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Payment Mode</span>
+                <span class="receipt-value">Cash on Delivery</span>
+            </div>
+        </div>
+        
+        <button class="btn btn-outline" onclick="location.reload()">Order Again</button>
+    </div>
+</div>
+
+<script>
+    /* --- DATA GENERATION (Robust & Expanded) --- */
+    
+    const regions = ["North Indian", "South Indian", "Bengali", "Maharashtrian", "Gujarati"];
+    const locations = ["Noida", "Greater Noida", "Gurugram", "Dwarka", "Old Delhi", "Ghaziabad"];
+    
+    const namesBase = {
+        "North Indian": ["Sujata", "Kamla", "Bimla", "Preeti", "Rajni", "Sunita", "Neelam"],
+        "South Indian": ["Lakshmi", "Padma", "Vani", "Reddy", "Deepa", "Iyer", "Shanti"],
+        "Bengali": ["Debjani", "Mitali", "Arpita", "Soma", "Tanushree", "Bipasha", "Riya"],
+        "Maharashtrian": ["Sushma", "Lata", "Savita", "Manju", "Kavita", "Archana", "Priya"],
+        "Gujarati": ["Kiran", "Nisha", "Bhavna", "Renu", "Daksha", "Heena", "Falguni"]
+    };
+
+    const suffix = ["Amma", "Auntie", "Mami", "Di", "Ben", "Ji", "Tai"];
+
+    // Base Menus per region
+    const baseMenu = {
+        "North Indian": [{n:"Rajma Chawal", p:120}, {n:"Kadhi Pakora", p:110}, {n:"Aloo Paratha (2pc)", p:80}, {n:"Chole Bhature", p:130}],
+        "South Indian": [{n:"Hyderabadi Biryani", p:220}, {n:"Lemon Rice", p:90}, {n:"Curd Rice", p:80}, {n:"Dosa Batter (1kg)", p:60}],
+        "Bengali": [{n:"Fish Curry", p:220}, {n:"Aloo Posto", p:130}, {n:"Kosha Mangsho", p:250}, {n:"Luchi Alur Dom", p:100}],
+        "Maharashtrian": [{n:"Puran Poli", p:100}, {n:"Vada Pav (2pc)", p:60}, {n:"Misal Pav", p:120}, {n:"Sabudana Khichdi", p:90}],
+        "Gujarati": [{n:"Dhokla", p:90}, {n:"Thepla (5pc)", p:100}, {n:"Gujarati Thali", p:200}, {n:"Undhiyu", p:180}]
+    };
+
+    // Common Extras (Tiffins & Drinks)
+    const tiffins = [
+        {n: "Mini Tiffin (Breakfast)", p: 90},
+        {n: "Full Tiffin (Lunch)", p: 150},
+        {n: "Veg Thali Standard", p: 180}
+    ];
+    const drinks = [
+        {n: "Filter Coffee", p: 40},
+        {n: "Masala Chai", p: 30},
+        {n: "Ginger Tea", p: 35},
+        {n: "Buttermilk (Chaas)", p: 25}
+    ];
+
+    let ammasDB = [];
+
+    // GENERATE DATA: 4 Ammas per Location per Region
+    locations.forEach(loc => {
+        regions.forEach(reg => {
+            // Create 4 distinct Ammas
+            for(let i=0; i<4; i++) {
+                // Pick random name parts
+                const nBase = namesBase[reg][i % namesBase[reg].length]; // Cycle through names
+                const nSuff = suffix[Math.floor(Math.random() * suffix.length)];
+                
+                // Build Menu: Base items + 1 Random Tiffin + 2 Random Drinks
+                let menuItems = [...baseMenu[reg]]; // Copy base
+                
+                // Add Tiffin
+                menuItems.push(tiffins[i % tiffins.length]);
+                
+                // Add Drinks
+                menuItems.push(drinks[0]); // Everyone has Coffee/Chai 1
+                menuItems.push(drinks[1]); // Everyone has Coffee/Chai 2
+
+                ammasDB.push({
+                    id: Math.random().toString(36).substr(2, 9),
+                    name: `${nBase} ${nSuff}`,
+                    location: loc,
+                    region: reg,
+                    menu: menuItems.map(d => ({...d, id: Math.random().toString(36).substr(2,9)}))
+                });
+            }
+        });
+    });
+
+    /* --- APP LOGIC --- */
+    let state = { user: {}, cart: {}, history: ['page-home'] };
+
+    function nextPage(id) {
+        if(id === 'page-preference') {
+            const n = document.getElementById('uName').value;
+            const p = document.getElementById('uPhone').value;
+            const door = document.getElementById('uDoor').value;
+            const loc = document.getElementById('uLoc').value;
+            const street = document.getElementById('uStreet').value;
+
+            if(!n || !p || !door || !loc || !street) { 
+                alert("Please fill in ALL address details so we can deliver correctly!"); 
+                return; 
+            }
+            state.user = {
+                name:n, 
+                phone:p, 
+                door: door,
+                area: loc,
+                street: street,
+                fullAddr: `${door}, ${street}, ${loc}`
+            };
+        }
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        state.history.push(id);
+        document.getElementById('backBtn').style.display = 'block';
+        window.scrollTo(0,0);
+        if(id === 'page-checkout') renderCart();
+    }
+
+    function goBack() {
+        if(state.history.length > 1) {
+            state.history.pop();
+            const prev = state.history[state.history.length-1];
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(prev).classList.add('active');
+            if(state.history.length === 1) document.getElementById('backBtn').style.display = 'none';
+        }
+    }
+
+    function findAmmas() {
+        const region = document.getElementById('cuisineSelect').value;
+        document.getElementById('dispLoc').innerText = state.user.area;
+        const list = document.getElementById('ammaList');
+        list.innerHTML = "";
+        
+        const matches = ammasDB.filter(a => a.location === state.user.area && a.region === region);
+        
+        matches.forEach(amma => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h3 style="margin:0; color:var(--primary-dark); font-size:1.1rem;">${amma.name}</h3>
+                        <p style="margin:5px 0 0; font-size:0.85rem;">${amma.region} | Tiffins & Meals</p>
+                        <small style="color:green;">Filter Coffee Available ☕</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline" onclick='openMenu(${JSON.stringify(amma)})'>View Menu</button>
+                </div>`;
+            list.appendChild(div);
+        });
+        nextPage('page-listing');
+    }
+
+    function openMenu(amma) {
+        document.getElementById('menuTitle').innerText = "Menu: " + amma.name;
+        const container = document.getElementById('menuItems');
+        container.innerHTML = "";
+        
+        // Group items for display? No, simple list is fine for now.
+        amma.menu.forEach(dish => {
+            const d = document.createElement('div');
+            d.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #f0f0f0;";
+            d.innerHTML = `
+                <div>
+                    <div style="font-weight:600;">${dish.n}</div>
+                    <div style="color:var(--primary);">₹${dish.p}</div>
+                </div>
+                <button class="btn btn-sm btn-add" onclick="addToCart('${dish.id}', '${dish.n}', ${dish.p}, '${amma.name}')">Add</button>
+            `;
+            container.appendChild(d);
+        });
+        document.getElementById('menuView').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeMenu() {
+        document.getElementById('menuView').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }
+
+    function addToCart(id, name, price, chef) {
+        if(state.cart[id]) state.cart[id].qty++;
+        else state.cart[id] = { name, price, chef, qty: 1 };
+        const totalQty = Object.values(state.cart).reduce((a,b) => a+b.qty, 0);
+        document.getElementById('cartBtn').innerText = `View Cart (${totalQty})`;
+    }
+
+    function renderCart() {
+        const list = document.getElementById('cartList');
+        list.innerHTML = "";
+        let total = 0;
+        if(Object.keys(state.cart).length === 0) {
+            list.innerHTML = "<p>Cart is empty</p>";
+        } else {
+            Object.entries(state.cart).forEach(([id, item]) => {
+                total += item.price * item.qty;
+                list.innerHTML += `
+                <div class="cart-row">
+                    <div>
+                        <div style="font-weight:600;">${item.name}</div>
+                        <small>${item.chef}</small>
+                        <div>₹${item.price * item.qty}</div>
+                    </div>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="modQty('${id}', -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="modQty('${id}', 1)">+</button>
+                    </div>
+                </div>`;
+            });
+        }
+        document.getElementById('grandTotal').innerText = total;
+        document.getElementById('summaryDetails').innerHTML = `
+            <b>${state.user.name}</b> (${state.user.phone})<br>
+            ${state.user.fullAddr}
+        `;
+    }
+
+    function modQty(id, change) {
+        state.cart[id].qty += change;
+        if(state.cart[id].qty <= 0) delete state.cart[id];
+        renderCart();
+    }
+
+    function placeOrder() {
+        if(Object.keys(state.cart).length === 0) return alert("Cart is empty");
+
+        const btn = event.target;
+        btn.innerText = "Processing...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            const orderId = "#TG-" + Math.floor(Math.random() * 90000 + 10000);
+            
+            document.getElementById('rcptId').innerText = orderId;
+            document.getElementById('rcptName').innerText = state.user.name;
+            document.getElementById('rcptAddr').innerText = state.user.fullAddr;
+            document.getElementById('rcptTotal').innerText = document.getElementById('grandTotal').innerText;
+
+            nextPage('page-success');
+            document.getElementById('backBtn').style.display = 'none'; 
+            
+            btn.innerText = "Confirm & Place Order";
+            btn.disabled = false;
+        }, 1000);
+    }
+
+    function loadLogo(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) { document.getElementById('appLogo').src = e.target.result; }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+
+</body>
+</html>
